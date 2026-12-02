@@ -74,8 +74,8 @@ the skill exists in the hub, because only that one can be updated in place.
 ## Verified environment
 
 - Windows 10 22H2, no admin rights, git-bash (MSYS) shell
-- Hermes profile `default` → `%USERPROFILE%\AppData\Local\hermes\`
-- Skills root → `%USERPROFILE%\AppData\Local\hermes\skills\`
+- Hermes profile `default` → `%LOCALAPPDATA%\hermes\`
+- Skills root → `%LOCALAPPDATA%\hermes\skills\`
 - 1 hub-installed, 51 builtin, 56 local — **108 skills enabled, 0 disabled**
 - Node 22 + `npx skills` 1.5.26, `hermes` CLI from the venv
 

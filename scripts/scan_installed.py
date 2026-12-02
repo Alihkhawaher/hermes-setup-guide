@@ -30,6 +30,20 @@ def default_root() -> pathlib.Path:
     return pathlib.Path.home() / ".hermes" / "skills"
 
 
+def display_path(p: pathlib.Path) -> str:
+    """The path as written into the published inventory: %LOCALAPPDATA% / %USERPROFILE%
+    instead of this PC's user folder, so the file doesn't name the user."""
+    s = str(p)
+    for var in ("LOCALAPPDATA", "USERPROFILE"):
+        v = os.environ.get(var)
+        if v and s.lower().startswith(v.lower()):
+            return "%" + var + "%" + s[len(v):]
+    home = str(pathlib.Path.home())
+    if s.startswith(home):
+        return "~" + s[len(home):]
+    return s
+
+
 def parse_frontmatter(text: str) -> dict:
     """Minimal frontmatter reader: top-level scalars + block scalars."""
     m = FRONTMATTER_RE.match(text)
@@ -124,7 +138,7 @@ def main() -> int:
 
     items = scan(root)
     payload = {
-        "skills_root": str(root),
+        "skills_root": display_path(root),
         "count": len(items),
         "with_references": sum(1 for i in items if i["has_references"]),
         "with_scripts": sum(1 for i in items if i["has_scripts"]),

@@ -76,8 +76,8 @@ There is no test harness for prose, but there is for the parts that matter:
 ```bash
 # 1. frontmatter parses and the description is short enough
 python - <<'EOF'
-import pathlib, re, sys
-p = pathlib.Path(r"%USERPROFILE%\AppData\Local\hermes\skills\architecture\my-skill\SKILL.md")
+import os, pathlib, re, sys
+p = pathlib.Path(os.environ["LOCALAPPDATA"], "hermes", "skills", "architecture", "my-skill", "SKILL.md")
 c = p.read_text(encoding="utf-8")
 assert c.startswith("---"), "frontmatter must start at byte 0"
 m = re.search(r"\n---\s*\n", c[3:]); assert m, "unclosed frontmatter"

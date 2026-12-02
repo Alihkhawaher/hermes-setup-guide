@@ -1,5 +1,5 @@
 {
-  "skills_root": "%USERPROFILE%\\AppData\\Local\\hermes\\skills",
+  "skills_root": "%LOCALAPPDATA%\\hermes\\skills",
   "count": 115,
   "with_references": 41,
   "with_scripts": 20,

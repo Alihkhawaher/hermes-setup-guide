@@ -12,7 +12,7 @@
 
 On this machine: Git 2.54, GitHub CLI 2.95, Node 22, `npx skills` 1.5.26, Hermes on the
 bundled venv Python at
-`%USERPROFILE%\AppData\Local\hermes\hermes-agent\venv\Scripts\python.exe`.
+`%LOCALAPPDATA%\hermes\hermes-agent\venv\Scripts\python.exe`.
 
 > **Shell note (Windows):** the agent's `terminal` tool runs **git-bash (MSYS)**, not
 > PowerShell. Use POSIX syntax in commands you hand to it. Native Windows programs do
@@ -42,7 +42,7 @@ tells you whether tools, providers, and the shell integration are healthy.
 
 | Path | What |
 |---|---|
-| `%USERPROFILE%\AppData\Local\hermes\` | profile root |
+| `%LOCALAPPDATA%\hermes\` | profile root |
 | `…\hermes\skills\` | **skills root** — every installed skill is a folder with a `SKILL.md` |
 | `…\hermes\skills\<category>\<skill>\SKILL.md` | categorised skill (family layout) |
 | `…\hermes\skills\<skill>\SKILL.md` | top-level skill (no category) |

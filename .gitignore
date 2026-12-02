@@ -8,3 +8,6 @@ __pycache__/
 
 # Generated inventory is committed on purpose; local snapshots are not
 catalog/*.local.json
+
+# Private: local chat history and per-PC copies. This repo is public; never commit it.
+chat-archive/
